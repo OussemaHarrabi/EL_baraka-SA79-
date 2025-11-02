@@ -1,0 +1,659 @@
+{
+	"info": {
+		"_postman_id": "wiempower-api-2025",
+		"name": "WiEmpower 2.0 - Complete API Collection",
+		"description": "Complete API collection for WiEmpower Smart Irrigation System\nAll endpoints with Tunisian Arabic responses\nHackathon Ready! 🏆",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{auth_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "🔐 Authentication",
+			"item": [
+				{
+					"name": "Login (Just Name!)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('auth_token', jsonData.access_token);",
+									"    console.log('Token saved:', jsonData.access_token);",
+									"    console.log('Welcome message:', jsonData.message_tn);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mabrouka\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth1/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth1", "login"]
+						},
+						"description": "Simple login - just enter your name!\nNo password needed for hackathon demo."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth1/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth1", "me"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth1/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth1", "logout"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🌱 Mission 1: Soil Status (Story API)",
+			"item": [
+				{
+					"name": "Soil Status Story (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/soil-status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "soil-status"]
+						},
+						"description": "Get soil status in Tunisian dialect\nResponse: \"التربة ناشفة برشة!\""
+					},
+					"response": []
+				},
+				{
+					"name": "Irrigation Needed? (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/irrigation-needed?crop=tomatoes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "irrigation-needed"],
+							"query": [
+								{
+									"key": "crop",
+									"value": "tomatoes"
+								}
+							]
+						},
+						"description": "Should I water now?\nResponse: \"لازم نسقي دلوقتي\" or \"ما تسقيش\""
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "💧 Mission 2: Smart Pump Control",
+			"item": [
+				{
+					"name": "Start Irrigation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"duration_minutes\": 30,\n  \"trigger_type\": \"manual\",\n  \"reason\": \"Soil is dry\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/irrigation/start",
+							"host": ["{{base_url}}"],
+							"path": ["api", "irrigation", "start"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stop Irrigation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/irrigation/stop/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "irrigation", "stop", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Irrigation Recommendation (AI)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/irrigation/recommend",
+							"host": ["{{base_url}}"],
+							"path": ["api", "irrigation", "recommend"]
+						},
+						"description": "AI-powered recommendation with Tunisian responses"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Active Irrigation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/irrigation/active",
+							"host": ["{{base_url}}"],
+							"path": ["api", "irrigation", "active"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Irrigation History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/irrigation/history?limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["api", "irrigation", "history"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pump Status Story (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/pump-status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "pump-status"]
+						},
+						"description": "Response: \"الموتور يخدم دلوقتي!\" or \"الموتور واقف\""
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📱 Mission 3: Remote Monitoring",
+			"item": [
+				{
+					"name": "Dashboard Summary",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard/summary",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dashboard", "summary"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Latest Sensor Reading",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/sensors/latest/soil_1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "sensors", "latest", "soil_1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Sensor History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/sensors/history/soil_1?hours=24",
+							"host": ["{{base_url}}"],
+							"path": ["api", "sensors", "history", "soil_1"],
+							"query": [
+								{
+									"key": "hours",
+									"value": "24"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Notifications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/notifications?limit=10&unread_only=false",
+							"host": ["{{base_url}}"],
+							"path": ["api", "notifications"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "unread_only",
+									"value": "false"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Alerts Story (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/alerts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "alerts"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🧠 Mission 4: Predictions & Intelligence",
+			"item": [
+				{
+					"name": "Get AI Recommendation (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/irrigation/recommend",
+							"host": ["{{base_url}}"],
+							"path": ["api", "irrigation", "recommend"]
+						},
+						"description": "Smart AI prediction with Tunisian responses\nExample: \"التربة بدات تنشف، لازم نسقي العشية\""
+					},
+					"response": []
+				},
+				{
+					"name": "Get Weekly Predictions (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/irrigation/predict-week",
+							"host": ["{{base_url}}"],
+							"path": ["api", "irrigation", "predict-week"]
+						},
+						"description": "7-day irrigation forecast in Tunisian\nExample: \"باش نسقيو 3 مرات، مجموع 330 لتر\""
+					},
+					"response": []
+				},
+				{
+					"name": "Get Weather Forecast",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/weather/forecast?days=7",
+							"host": ["{{base_url}}"],
+							"path": ["api", "weather", "forecast"],
+							"query": [
+								{
+									"key": "days",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Weather Story (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/weather",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "weather"]
+						},
+						"description": "Response: \"الجو اليوم سخون برشة، باش تشتي قريب\""
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📊 Analytics & Insights",
+			"item": [
+				{
+					"name": "Water Usage Analytics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/analytics/water-usage?period=week",
+							"host": ["{{base_url}}"],
+							"path": ["api", "analytics", "water-usage"],
+							"query": [
+								{
+									"key": "period",
+									"value": "week"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Savings Story (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/savings?period=week",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "savings"],
+							"query": [
+								{
+									"key": "period",
+									"value": "week"
+								}
+							]
+						},
+						"description": "Response: \"وفّرنا 120 لتر ماء! قداش 6 بطاطي\""
+					},
+					"response": []
+				},
+				{
+					"name": "Weekly Summary Story (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/last-week",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "last-week"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Insights",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/insights?limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["api", "insights"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🌾 Crops Management",
+			"item": [
+				{
+					"name": "Get All Crops",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/crops",
+							"host": ["{{base_url}}"],
+							"path": ["api", "crops"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Crop",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Tomatoes\",\n  \"name_tn\": \"طماطم\",\n  \"variety\": \"Roma\",\n  \"planted_date\": \"2025-10-01\",\n  \"area_m2\": 200\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/crops",
+							"host": ["{{base_url}}"],
+							"path": ["api", "crops"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crop Progress Story (Tunisian)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/story/crop-progress?crop=tomatoes",
+							"host": ["{{base_url}}"],
+							"path": ["api", "story", "crop-progress"],
+							"query": [
+								{
+									"key": "crop",
+									"value": "tomatoes"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "⚙️ User Preferences",
+			"item": [
+				{
+					"name": "Get Preferences",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/preferences",
+							"host": ["{{base_url}}"],
+							"path": ["api", "preferences"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Preferences",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"auto_irrigation_enabled\": true,\n  \"require_approval\": false,\n  \"notify_on_irrigation\": true,\n  \"field_name\": \"الحقل متاع مبروكة\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/preferences",
+							"host": ["{{base_url}}"],
+							"path": ["api", "preferences"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "☀️ Weather",
+			"item": [
+				{
+					"name": "Current Weather",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/weather/current",
+							"host": ["{{base_url}}"],
+							"path": ["api", "weather", "current"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Weather Forecast (7 days)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/weather/forecast?days=7",
+							"host": ["{{base_url}}"],
+							"path": ["api", "weather", "forecast"],
+							"query": [
+								{
+									"key": "days",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🧪 Testing & Demo",
+			"item": [
+				{
+					"name": "Create Mock Sensor Data",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"node_id\": \"soil_1\",\n  \"moisture_percent\": 45.5,\n  \"temperature_celsius\": 28.3,\n  \"humidity_percent\": 60.2,\n  \"battery_voltage\": 3.7\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/sensors/reading",
+							"host": ["{{base_url}}"],
+							"path": ["api", "sensors", "reading"]
+						},
+						"description": "Create mock sensor data for testing"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "API Root",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": ["{{base_url}}"],
+							"path": [""]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
